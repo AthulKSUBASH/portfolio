@@ -1,0 +1,112 @@
+
+<style>
+header {
+      position: sticky;
+      top: 5px;
+      background: rgba(11, 17, 27, 0.9);
+      display: flex;
+      justify-content:space-between;
+      align-items: left:
+      padding: 10px 20px;
+    }
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 1rem;
+    }
+    nav a {
+      color:whitesmoke;
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+      h1 {
+      font-size: 1.2rem;
+      color: rgb(185, 185, 204);
+      display: flex;
+      justify-content:space-between;
+      padding:0px;
+      align-items: flex-start;
+    }
+   
+    </style>
+    <header>
+        <h1>My Portfolio</h1>
+    <nav>
+     <ul>
+         <a href="portfolio.html">HOME</a>
+        <a href="about.html">About ME</a>
+        <a href="#PROJECTS">Projects</a>
+        <a href="#CONTACTS">Contact</a>
+      </ul>
+</nav>
+</header>
+<section id="simple-calculator">
+    <h2>Simple Calculator)</h2>
+    <p>Paste the code below !.</p>
+    <pstyle="font_size:20px;font-family: Impact, Haettenschweiler, Arial Narrow Bold, sans-serif;>The code that is required is give at the bottom of the page </p>
+
+    <!-- Embedded OneCompiler Java Editor -->
+    <iframe src="https://onecompiler.com/embed/java" width="100%" height="500" style="border:none;"></iframe>
+
+    <h3>Java Code:</h3>
+    <pre style="background:#f0f0f0; padding:10px; border-radius:5px; text-align:left;">
+import java.util.Scanner;
+
+public class Main {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+
+        System.out.println("Multiple Numbers Calculator");
+        System.out.print("Enter how many numbers: ");
+        int count = sc.nextInt();
+
+        if (count < 2) {
+            System.out.println("Brhhh! You need more than a number .");
+            sc.close();
+            return;
+        }
+
+        double[] numbers = new double[count];
+        for (int i = 0; i < count; i++) {
+            System.out.print("Enter number " + (i + 1) + ": ");
+            numbers[i] = sc.nextDouble();
+        }
+
+        System.out.println("Choose an operation: +  -  *  /");
+        char op = sc.next().charAt(0);
+
+        double result = numbers[0];
+        for (int i = 1; i < count; i++) {
+            switch (op) {
+                case '+':
+                    result += numbers[i];
+                    break;
+                case '-':
+                    result -= numbers[i];
+                    break;
+                case '*':
+                    result *= numbers[i];
+                    break;
+                case '/':
+                    if (numbers[i] != 0)
+                        result /= numbers[i];
+                    else {
+                        System.out.println("Error! Division by zero.");
+                        sc.close();
+                        return;
+                    }
+                    break;
+                default:
+                    System.out.println("Invalid operation!");
+                    sc.close();
+                    return;
+            }
+        }
+
+        System.out.println("Result: " + result);
+        sc.close();
+    }
+}
+
+    </pre>
+</section>

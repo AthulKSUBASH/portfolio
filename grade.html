@@ -1,0 +1,77 @@
+<style>
+header {
+      position: sticky;
+      top: 5px;
+      background: rgba(11, 17, 27, 0.9);
+      display: flex;
+      justify-content:space-between;
+      align-items: left:
+      padding: 10px 20px;
+    }
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 1rem;
+    }
+    nav a {
+      color:whitesmoke;
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+      h1 {
+      font-size: 1.2rem;
+      color: rgb(185, 185, 204);
+      display: flex;
+      justify-content:space-between;
+      padding:0px;
+      align-items: flex-start;
+    }
+   
+    </style>
+    <header>
+        <h1>My Portfolio</h1>
+    <nav>
+     <ul>
+         <a href="portfolio.html">HOME</a>
+        <a href="about.html">About ME</a>
+        <a href="#PROJECTS">Projects</a>
+        <a href="#CONTACTS">Contact</a>
+      </ul>
+</nav>
+</header>
+<section id="grade-calculator">
+  <h2>Grade Calculator (Java)</h2>
+  <p>Paste the code below !</p>
+<pstyle="font_size:20px;font-family: Impact, Haettenschweiler, Arial Narrow Bold, sans-serif;>The code that is required is give at the bottom of the page </p>
+  <iframe src="https://onecompiler.com/embed/java" width="100%" height="500" style="border:none;"></iframe>
+
+  <h3>Java Code:</h3>
+  <pre style="background:#f0f0f0; padding:10px; border-radius:5px; text-align:left;">
+import java.util.Scanner;
+
+public class Main {
+    private static char calculateGrade(double average) {
+        if (average >= 90 && average <= 100) {
+            return 'A';
+        } else if (average >= 80 && average < 90) {
+            return 'B';
+        } else if (average >= 70 && average < 80) {
+            return 'C';
+        } else if (average >= 60 && average < 70) {
+            return 'D';
+        } else {
+            return 'F';
+        }
+    }
+
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        System.out.print("Enter your average (0–100): ");
+        double avg = sc.nextDouble();
+        char grade = calculateGrade(avg);
+        System.out.println("Your grade is: " + grade);
+        sc.close();
+    }
+}
+  </pre>
+</section>
